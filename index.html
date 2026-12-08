@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Covert 64">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Covert Agent 64 — Select Mission</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"Courier New",Courier,monospace;color:#e9e4d2;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 50% 0%,#3b4433,#1a1e17 70%,#0e100c);}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none;z-index:9}
+#top{display:flex;align-items:flex-end;justify-content:space-between;padding:2.4vh 4vw 1.4vh;border-bottom:3px solid #b8a36a}
+#top h1{margin:0;font:900 clamp(20px,4.4vh,40px)/1 Impact,"Arial Black",sans-serif;letter-spacing:.06em;color:#e9e4d2}
+#top h1 b{color:#d23a2c}
+#top span{font-size:clamp(11px,2vh,16px);letter-spacing:.35em;color:#b8a36a}
+.view{position:absolute;left:0;right:0;top:calc(4.4vh + 4.6vh + 3px);bottom:0;padding:2.4vh 4vw;box-sizing:border-box;transition:transform .35s cubic-bezier(.3,.8,.3,1),opacity .35s}
+#grid{padding-bottom:12vh;display:grid;grid-template-columns:repeat(4,1fr);gap:2.2vh 2vw;align-content:start;overflow-y:auto}
+.tile{position:relative;background:#2a2f24;border:3px solid #4a5140;cursor:pointer;transition:transform .12s,border-color .12s}
+.tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.75) contrast(1.05)}
+.tile .lab{padding:.6vh .7vw .8vh;font-weight:bold}
+.tile .n{font-size:clamp(9px,1.5vh,12px);letter-spacing:.25em;color:#b8a36a}
+.tile .t{font-size:clamp(11px,2.1vh,17px);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.sel{border-color:#f2c14e;transform:scale(1.04);box-shadow:0 0 0 2px #000,0 0 22px rgba(242,193,78,.45);z-index:2}
+.tile .ok{position:absolute;right:6px;top:6px;background:#2f7a31;color:#fff;font-size:clamp(9px,1.4vh,11px);letter-spacing:.15em;padding:2px 6px;font-weight:bold}
+.tile.new .ok{background:#d23a2c}
+#diffv{display:flex;gap:4vw;align-items:center;transform:translateX(100%);opacity:0;pointer-events:none}
+#diffv.on{transform:none;opacity:1;pointer-events:auto}
+#grid.off{transform:translateX(-100%);opacity:0;pointer-events:none}
+#dpic{flex:1.1;max-width:58vw}
+#dpic img{width:100%;border:3px solid #b8a36a;display:block;filter:saturate(.8)}
+#dpic .n{margin-top:1.4vh;font-size:clamp(10px,1.8vh,14px);letter-spacing:.3em;color:#b8a36a}
+#dpic .t{font:900 clamp(20px,5vh,44px)/1 Impact,"Arial Black",sans-serif;letter-spacing:.04em;margin-top:.6vh}
+#dpic .s{font-size:clamp(10px,1.8vh,14px);margin-top:1vh;color:#cfc8b0;line-height:1.5}
+#dlist{flex:1;display:flex;flex-direction:column;gap:1.8vh}
+#dlist h2{margin:0 0 .6vh;font-size:clamp(12px,2.2vh,18px);letter-spacing:.35em;color:#b8a36a}
+.dbtn{padding:2.2vh 1.6vw;border:3px solid #4a5140;background:#22261d;font:bold clamp(14px,3vh,24px) "Courier New",monospace;letter-spacing:.12em;color:#e9e4d2;cursor:pointer;text-align:left}
+.dbtn small{display:block;font-size:.5em;letter-spacing:.15em;color:#a49d86;margin-top:.5vh;font-weight:normal}
+.dbtn.sel{border-color:#f2c14e;background:#3a3a22;box-shadow:0 0 18px rgba(242,193,78,.35)}
+.dbtn.back{font-size:clamp(11px,2vh,15px);padding:1.4vh 1.6vw;color:#b8a36a}
+#foot{position:fixed;left:0;right:0;bottom:0;padding:2.6vh 0 .8vh;background:linear-gradient(rgba(14,16,12,0),#0e100c 45%);z-index:5;line-height:1.5;text-align:center;font-size:clamp(9px,1.5vh,12px);letter-spacing:.2em;color:#8c876f}
+#foot b{color:#f2c14e}
+@media (orientation:portrait){ #grid{grid-template-columns:repeat(2,1fr)} #diffv{flex-direction:column;gap:2vh} #dpic{max-width:none;width:100%} }
+</style>
+<style>@font-face{font-family:'CA64';src:url(fonts/rajdhani-latin-500-normal.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'CA64';src:url(fonts/rajdhani-latin-700-normal.woff2) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:'CA64H';src:url(fonts/oswald-latin-500-normal.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'CA64H';src:url(fonts/oswald-latin-700-normal.woff2) format('woff2');font-weight:600 900;font-display:swap}
+html body,html body *:not(canvas){font-family:'CA64','Segoe UI',Roboto,Arial,sans-serif!important}
+html body h1,html body h2,html body .go,html body .stamp,html body #msg,html body #warn,html body #cap,html body .diff button,html body #lockTxt,html body #timer,html body #alert,html body #endTitle{font-family:'CA64H','CA64',Arial,sans-serif!important;letter-spacing:.06em}
+#hurt{background:radial-gradient(ellipse at center,rgba(255,30,20,.16) 35%,rgba(190,0,0,.7) 100%)!important}
+</style>
+<style>/* --- iPhone / Safari fixes --- */
+html,body{position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none}
+.dossier{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.screen{padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#touch{left:env(safe-area-inset-left)!important;right:env(safe-area-inset-right)!important;top:env(safe-area-inset-top)!important;bottom:env(safe-area-inset-bottom)!important}
+html.iosBrowser #touch{bottom:calc(env(safe-area-inset-bottom) + 18px)!important}
+#iosTip{position:fixed;left:50%;transform:translateX(-50%);top:max(8px,env(safe-area-inset-top));z-index:40;background:#1e2418;border:1px solid #d8b24a;color:#e8e2cc;font:12px/1.4 sans-serif;padding:8px 34px 8px 12px;border-radius:8px;max-width:88vw;box-shadow:0 4px 16px #000;display:none;touch-action:manipulation}
+#iosTip b{color:#d8b24a}#iosTip span{position:absolute;right:8px;top:5px;font-size:18px;cursor:pointer;padding:2px 6px}
+html,body{position:static}</style>
+</head>
+<body>
+<div id="top"><h1>COVERT AGENT <b>64</b></h1><span>SELECT MISSION</span></div>
+<div class="view" id="grid"></div>
+<div class="view" id="diffv"><div id="dpic"></div><div id="dlist"></div></div>
+<div id="foot"><b>TAP</b> A MISSION · <b>ARROWS</b> / D-PAD MOVE · <b>ENTER</b> / A SELECT · <b>ESC</b> / B BACK<br><span style="font-size:.85em;opacity:.7">3D models: AW101 helicopter by Gigantic Burger · F-15 Eagle by PolyDucky (both CC BY 4.0) · cars &amp; buildings by Kenney (CC0)</span></div>
+<script>
+const M=[
+ {n:1,t:'FROZEN RELAY',s:'Arctic relay station. Kill the uplink, steal the data, extract by helicopter.'},
+ {n:2,t:'NIGHT RUN',s:'Door gunner on the extraction chopper. Stop the convoy and the gunship.'},
+ {n:3,t:'HIGH DROP',s:'Freefall over the Kalvik range. Take out the jumpers and land in the command post.'},
+ {n:4,t:'SILO',s:'Fight down the missile silo, plant the charges and steal the fighter jet.'},
+ {n:5,t:'SCRAMBLE',s:'Blast out of the mountain in a stolen F-15, survive a head-on missile barrage, then land at the friendly air base.'},
+ {n:6,t:'PORT CALDER CHASE',s:'Ride the roof gun while Mason drives. Shred escort cars, rocket teams and roadblocks through town, then jump the drawbridge.'},
+ {n:7,t:'OVERWATCH',s:'Night stealth sniping at the docks. Dodge searchlights, silence the guards, stop the Broker — then zipline onto his frigate.'},
+ {n:8,t:'FRIGATE',s:'Dawn at sea aboard the Kestrel. Fight a squad of marines that flank and push, free the captured pilots, find the warhead core — and tag the buyer\'s helicopter.'},
+ {n:9,t:'RUNWAY',s:'Night at a mountain airstrip. Steal the flight plan from the control tower, blow up the escort fighters in the hangar, and stow away on the cargo plane before it takes off.'},
+ {n:10,t:'CARGO',s:'20,000 feet up in the hold of Kral\'s cargo plane. Fight the crew through the turbulence, take the drop coordinates from the cockpit, then grab a chute and jump after the core.'},
+ {n:11,t:'FORTRESS',s:'Kral\'s snowbound fortress. Knock out the power relays to break open the lab, take down Kral and his minigun, and fly the core home. End of Part I.'},
+ {n:12,t:'RAILHEAD',s:'Kral built a second core. Night at Brenn freight yard: throw the points in the signal box, hold it against Voss\'s men, and board her armoured train.'},
+ {n:13,t:'EXPRESS',s:'Fight forward through Voss\'s armoured express at full speed. Free Dr. Renner, open the core vault, and stop the train before the Kessel bridge.'},
+ {n:14,t:'DAM',s:'Dawn at Halvard Dam. Blow the AA guns on the crest, overload the turbines, and settle things with Mason.'},
+ {n:15,t:'LAUNCH',s:'Black Peak, with the countdown running. Cut the fuel lines, storm launch control, take down Colonel Voss and abort the launch. End of Part II.'},
+ {n:16,t:'AUCTION',s:'Stealth at Sable\'s lakeside gala. Silenced pistol only: photograph three buyers, bug his phone and slip away by boat without being seen.'},
+ {n:17,t:'OLD TOWN',s:'Escort Dr. Renner across Port Calder\'s old town. Order her to wait or follow, kill the rooftop snipers lasering her, and blast through the barricade.'},
+ {n:18,t:'HARBOUR',s:'Four dirty bombs, no map markers. Follow your radiation counter through the container stacks and read each bomb\'s lamp to cut the right wire.'},
+ {n:19,t:'LOCKDOWN',s:'Captured. Start with nothing on Sable\'s prison barge: crawl out through a vent, take a guard\'s gun, get your kit back, black out the ship and steal his seaplane.'},
+ {n:20,t:'KALDERA',s:'The final mission. Four phases on Sable\'s volcano: grenade the beach mortars, shoot down his drones, scram the reactor, then bring Sable down. Checkpoints included.'}];
+const DIFF=[['AGENT','Forgiving — aim and driving assists on'],['SPECIAL AGENT','The intended challenge'],['ELITE AGENT','Enemies hit harder, fewer assists']];
+let S={}; try{ S=JSON.parse(localStorage.getItem('ca64')||'{}')||{}; }catch(e){} S.done=S.done||{};
+const $=id=>document.getElementById(id);
+let sel=0, dsel=S.diff||0, view='grid';
+const firstOpen=M.findIndex(m=>!S.done[m.n]); sel=firstOpen<0?0:firstOpen;
+$('grid').innerHTML=M.map((m,i)=>`<div class="tile${S.done[m.n]?'':(i===firstOpen?' new':'')}" data-i="${i}"><img src="img/m${m.n}.jpg" alt=""><div class="lab"><div class="n">MISSION ${m.n}</div><div class="t">${m.t}</div></div>${S.done[m.n]?'<div class="ok">COMPLETE</div>':(i===firstOpen?'<div class="ok">NEXT</div>':'')}</div>`).join('');
+const tiles=[...document.querySelectorAll('.tile')];
+let AC=null; function beep(f=880,d=.05){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(), g=AC.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(.06,AC.currentTime); g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d); o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+d); }catch(e){} }
+function mark(){ tiles.forEach((t,i)=>t.classList.toggle('sel',i===sel)); tiles[sel].scrollIntoView({block:'nearest'}); }
+tiles.forEach((t,i)=>t.addEventListener('click',()=>{ sel=i; mark(); openDiff(); }));
+function openDiff(){ const m=M[sel]; view='diff'; beep(660,.08);
+  $('dpic').innerHTML=`<img src="img/m${m.n}.jpg" alt=""><div class="n">MISSION ${m.n}${S.done[m.n]?' · COMPLETE':''}</div><div class="t">${m.t}</div><div class="s">${m.s}</div>`;
+  $('dlist').innerHTML='<h2>SELECT DIFFICULTY</h2>'+DIFF.map((d,i)=>`<div class="dbtn" data-i="${i}">${d[0]}<small>${d[1]}</small></div>`).join('')+'<div class="dbtn back" data-i="-1">◂ BACK</div>';
+  [...document.querySelectorAll('.dbtn')].forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.i; if(i<0) closeDiff(); else { dsel=i; markD(); go(); } }));
+  $('grid').classList.add('off'); $('diffv').classList.add('on'); markD(); }
+function markD(){ document.querySelectorAll('.dbtn').forEach((b,i)=>b.classList.toggle('sel',i===dsel)); }
+function closeDiff(){ view='grid'; $('grid').classList.remove('off'); $('diffv').classList.remove('on'); beep(440,.06); }
+function go(){ if(dsel>2){ closeDiff(); return; } S.diff=dsel; try{ localStorage.setItem('ca64',JSON.stringify(S)); }catch(e){} beep(1200,.12); setTimeout(()=>location.href=`mission${M[sel].n}.html?d=${dsel}`,150); }
+function cols(){ return getComputedStyle($('grid')).gridTemplateColumns.split(' ').length; }
+function move(dx,dy){ if(view==='grid'){ const c=cols(); let n=sel+dx+dy*c; if(n<0||n>=M.length) return; sel=n; mark(); beep(); } else { dsel=Math.max(0,Math.min(3,dsel+dy+dx)); markD(); beep(); } }
+function ok(){ if(view==='grid') openDiff(); else go(); }
+function back(){ if(view==='diff') closeDiff(); }
+addEventListener('keydown',e=>{ const k=e.key; if(k==='ArrowLeft') move(-1,0); else if(k==='ArrowRight') move(1,0); else if(k==='ArrowUp') move(0,-1); else if(k==='ArrowDown') move(0,1); else if(k==='Enter'||k===' ') ok(); else if(k==='Escape'||k==='Backspace') back(); });
+let prev={};
+(function pad(){ requestAnimationFrame(pad); const ps=navigator.getGamepads?navigator.getGamepads():[]; let p=null; for(const g of ps) if(g){ p=g; break; } if(!p) return;
+  const b=i=>p.buttons[i]&&p.buttons[i].pressed, a=p.axes||[];
+  const st={l:b(14)||a[0]<-.6,r:b(15)||a[0]>.6,u:b(12)||a[1]<-.6,d:b(13)||a[1]>.6,a:b(0)||b(9),b:b(1)}; const h=k=>st[k]&&!prev[k];
+  if(h('l')) move(-1,0); if(h('r')) move(1,0); if(h('u')) move(0,-1); if(h('d')) move(0,1); if(h('a')) ok(); if(h('b')) back(); prev=st; })();
+mark();
+window.__menu={get view(){return view},get sel(){return sel}};
+</script>
+<div id="iosTip"><b>iPhone tip:</b> for full screen, tap <b>Share</b> <svg width="13" height="15" viewBox="0 0 13 15" style="vertical-align:-2px"><path d="M6.5 1v8M3.5 4l3-3 3 3M2.5 6.5H1v7.5h11V6.5h-1.5" fill="none" stroke="#d8b24a" stroke-width="1.5"/></svg> then <b>Add to Home Screen</b>, and play from the new icon.<span id="iosTipX">✕</span></div>
+<script>
+(function(){ try{
+  const ua=navigator.userAgent, ios=/iPhone|iPod/.test(ua)||(/iPad/.test(ua))||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+  const phone=/iPhone|iPod/.test(ua);
+  if(ios&&!standalone){ document.documentElement.classList.add('iosBrowser');
+    if(phone){ let seen=false; try{ seen=localStorage.getItem('ca64tip')==='1'; }catch(e){}
+      const tip=document.getElementById('iosTip'); if(!seen) tip.style.display='block';
+      document.getElementById('iosTipX').addEventListener('click',()=>{ tip.style.display='none'; try{ localStorage.setItem('ca64tip','1'); }catch(e){} });
+      document.addEventListener('click',e=>{ if(e.target&&e.target.id==='startBtn') tip.style.display='none'; },true); } }
+  // keep the game sized to the visible area as Safari's bars show/hide
+  const kick=()=>{ window.scrollTo(0,0); dispatchEvent(new Event('resize')); };
+  if(window.visualViewport) visualViewport.addEventListener('resize',kick);
+  addEventListener('orientationchange',()=>setTimeout(kick,350));
+  // stop pinch-zoom / double-tap zoom in Safari
+  document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+  document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+}catch(e){} })();
+</script>
+
+<script src="lib/salt.js"></script><script src="lib/lock.js"></script><script>CA64.menu();</script></body>
+</html>

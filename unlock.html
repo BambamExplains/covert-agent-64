@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Covert Agent 64 — Unlocked</title>
+<style>html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#3b4433,#1a1e17 70%,#0e100c);color:#e9e4d2;font-family:"Courier New",monospace}
+.w{max-width:460px;margin:0 auto;padding:8vh 18px;text-align:center}
+h1{font:900 34px Impact,"Arial Black",sans-serif;letter-spacing:2px;margin:0 0 6px}h1 b{color:#d23a2c}
+.s{letter-spacing:3px;color:#b8a36a;font-size:12px;margin-bottom:24px}
+.code{font:bold 22px "Courier New";letter-spacing:3px;background:#efe6c8;color:#2a2416;padding:14px;border:1px solid #b8a36a;margin:14px 0;user-select:all;-webkit-user-select:all}
+p{font-size:13px;line-height:1.6;color:#cfc8b0}
+a.go{display:block;margin-top:20px;padding:15px;background:#f2c14e;color:#1a1e17;text-decoration:none;font:bold 16px "Courier New";letter-spacing:3px}
+button{margin-top:6px;padding:8px 14px;background:transparent;border:1px solid #b8a36a;color:#f4e9a0;font:bold 12px "Courier New";letter-spacing:2px;cursor:pointer}
+.err{color:#ff8a7a}</style></head>
+<body><div class="w"><h1>COVERT AGENT <b>64</b></h1><div class="s" id="st">CHECKING YOUR UNLOCK…</div><div id="box"></div></div>
+<script src="lib/salt.js"></script><script src="lib/lock.js"></script>
+<script>
+const box=document.getElementById('box'), st=document.getElementById('st');
+const c=CA64.unlockFromUrl();
+if(!c){ st.textContent='NO UNLOCK CODE FOUND'; box.innerHTML='<p class="err">This page needs the link you were sent after paying. If you have a code, enter it from the mission select screen.</p><a class="go" href="index.html">MISSION SELECT</a>'; }
+else CA64.tryCode(c).then(()=>{ st.textContent='THANK YOU, AGENT — ALL MISSIONS UNLOCKED';
+  box.innerHTML='<p>Your unlock code is below. <b>Save it</b> (screenshot it or copy it) — use it to unlock the game on another phone, tablet or browser.</p><div class="code" id="cd">'+c+'</div><button id="cp">COPY CODE</button><a class="go" href="index.html">▶ PLAY NOW</a>';
+  document.getElementById('cp').onclick=()=>{ try{ navigator.clipboard.writeText(c); document.getElementById('cp').textContent='COPIED'; }catch(e){} };
+  try{ history.replaceState(null,'','unlock.html'); }catch(e){} })
+ .catch(()=>{ st.textContent='SOMETHING WENT WRONG'; box.innerHTML='<p class="err">That unlock code didn\'t work. Please contact us and we\'ll sort it out.</p><a class="go" href="index.html">MISSION SELECT</a>'; });
+</script></body></html>
