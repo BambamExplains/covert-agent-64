@@ -18,9 +18,10 @@ small{color:#aaa;font-size:13px}</style></head>
 const box=document.getElementById('box'), st=document.getElementById('st');
 const claim=CA64.claimId(), tx=CA64.txId();
 function show(code){
-  st.textContent='Thank you, Agent — all missions unlocked';
-  box.innerHTML='<p>This is <b>your personal unlock code</b>. Save it — screenshot it or copy it.</p><div class="code">'+code+'</div><button class="ghost" id="cp">COPY CODE</button>'+
-    '<p><small>It works on up to 3 of your devices. On another phone, tablet or computer, tap “I HAVE A CODE” on the mission screen and enter it.</small></p><a class="go" href="index.html">▶ PLAY NOW</a>';
+  st.textContent='Payment received — you\'re unlocked!';
+  box.innerHTML='<a class="go" href="mission2.html">▶ PLAY MISSION 2 NOW</a><p style="margin-top:14px">All 20 missions are unlocked on this device. Nothing to check — just play.</p>'+
+    '<p style="margin-top:22px"><small>Want to play on another phone or computer too? Keep this code (works on up to 3 devices):</small></p><div class="code">'+code+'</div><button class="ghost" id="cp">COPY CODE</button>'+
+    '<p><a href="index.html" style="color:#c9a64a">Go to mission select</a></p>';
   document.getElementById('cp').onclick=()=>{ try{ navigator.clipboard.writeText(code); document.getElementById('cp').textContent='COPIED ✓'; }catch(e){} };
   try{ history.replaceState(null,'','unlock.html'); localStorage.removeItem('ca64claim'); }catch(e){}
 }
