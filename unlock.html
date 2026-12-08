@@ -1,23 +1,49 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Covert Agent 64 — Unlocked</title>
-<style>html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#3b4433,#1a1e17 70%,#0e100c);color:#e9e4d2;font-family:"Courier New",monospace}
-.w{max-width:460px;margin:0 auto;padding:8vh 18px;text-align:center}
-h1{font:900 34px Impact,"Arial Black",sans-serif;letter-spacing:2px;margin:0 0 6px}h1 b{color:#d23a2c}
-.s{letter-spacing:3px;color:#b8a36a;font-size:12px;margin-bottom:24px}
-.code{font:bold 22px "Courier New";letter-spacing:3px;background:#efe6c8;color:#2a2416;padding:14px;border:1px solid #b8a36a;margin:14px 0;user-select:all;-webkit-user-select:all}
-p{font-size:13px;line-height:1.6;color:#cfc8b0}
-a.go{display:block;margin-top:20px;padding:15px;background:#f2c14e;color:#1a1e17;text-decoration:none;font:bold 16px "Courier New";letter-spacing:3px}
-button{margin-top:6px;padding:8px 14px;background:transparent;border:1px solid #b8a36a;color:#f4e9a0;font:bold 12px "Courier New";letter-spacing:2px;cursor:pointer}
-.err{color:#ff8a7a}</style></head>
-<body><div class="w"><h1>COVERT AGENT <b>64</b></h1><div class="s" id="st">CHECKING YOUR UNLOCK…</div><div id="box"></div></div>
+<title>Covert Agent 64 — Your unlock code</title>
+<style>html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#2b3324,#12150f 70%,#090a07);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:480px;margin:0 auto;padding:6vh 18px 40px;text-align:center}
+h1{font:900 34px Impact,"Arial Black",sans-serif;letter-spacing:2px;margin:0 0 8px}h1 b{color:#e0251b}
+.s{font:900 18px Impact,"Arial Black",sans-serif;letter-spacing:1px;color:#f2c14e;margin:0 0 18px;text-transform:uppercase}
+.code{font:bold 26px "Courier New",monospace;letter-spacing:3px;background:#fff;color:#111;padding:16px 10px;border-radius:8px;margin:14px 0 8px;user-select:all;-webkit-user-select:all}
+p{font-size:16px;line-height:1.55;color:#e6e6e6;margin:10px 0}
+.go{display:block;margin-top:18px;padding:17px;border:0;border-radius:8px;background:linear-gradient(#ffd34d,#f2b51e);color:#111;text-decoration:none;font:900 20px Impact,"Arial Black",sans-serif;letter-spacing:1px;cursor:pointer;width:100%;box-sizing:border-box}
+.ghost{margin-top:6px;padding:10px 16px;background:transparent;border:2px solid #f2c14e;border-radius:6px;color:#f2c14e;font:800 14px system-ui,Arial;cursor:pointer}
+.row{display:flex;gap:6px;margin-top:10px}.row input{flex:1;min-width:0;padding:12px;border:2px solid #f2c14e;border-radius:6px;background:#0b0c09;color:#fff;font:bold 15px "Courier New",monospace;letter-spacing:1px}
+.row button{padding:12px 14px;border:0;border-radius:6px;background:#f2c14e;color:#111;font:900 14px Impact,"Arial Black",sans-serif;cursor:pointer}
+.err{color:#ff8a80;font-weight:700}.spin{display:inline-block;width:26px;height:26px;border:4px solid #f2c14e;border-right-color:transparent;border-radius:50%;animation:r 1s linear infinite;margin:10px}@keyframes r{to{transform:rotate(360deg)}}
+small{color:#aaa;font-size:13px}</style></head>
+<body><div class="w"><h1>COVERT AGENT <b>64</b></h1><div class="s" id="st">Confirming your payment…</div><div id="box"><div class="spin"></div><p>This usually takes a few seconds.</p></div></div>
 <script src="lib/salt.js"></script><script src="lib/lock.js"></script>
 <script>
 const box=document.getElementById('box'), st=document.getElementById('st');
-const c=CA64.unlockFromUrl();
-if(!c){ st.textContent='NO UNLOCK CODE FOUND'; box.innerHTML='<p class="err">This page needs the link you were sent after paying. If you have a code, enter it from the mission select screen.</p><a class="go" href="index.html">MISSION SELECT</a>'; }
-else CA64.tryCode(c).then(()=>{ st.textContent='THANK YOU, AGENT — ALL MISSIONS UNLOCKED';
-  box.innerHTML='<p>Your unlock code is below. <b>Save it</b> (screenshot it or copy it) — use it to unlock the game on another phone, tablet or browser.</p><div class="code" id="cd">'+c+'</div><button id="cp">COPY CODE</button><a class="go" href="index.html">▶ PLAY NOW</a>';
-  document.getElementById('cp').onclick=()=>{ try{ navigator.clipboard.writeText(c); document.getElementById('cp').textContent='COPIED'; }catch(e){} };
-  try{ history.replaceState(null,'','unlock.html'); }catch(e){} })
- .catch(()=>{ st.textContent='SOMETHING WENT WRONG'; box.innerHTML='<p class="err">That unlock code didn\'t work. Please contact us and we\'ll sort it out.</p><a class="go" href="index.html">MISSION SELECT</a>'; });
+const claim=CA64.claimId(), tx=CA64.txId();
+function show(code){
+  st.textContent='Thank you, Agent — all missions unlocked';
+  box.innerHTML='<p>This is <b>your personal unlock code</b>. Save it — screenshot it or copy it.</p><div class="code">'+code+'</div><button class="ghost" id="cp">COPY CODE</button>'+
+    '<p><small>It works on up to 3 of your devices. On another phone, tablet or computer, tap “I HAVE A CODE” on the mission screen and enter it.</small></p><a class="go" href="index.html">▶ PLAY NOW</a>';
+  document.getElementById('cp').onclick=()=>{ try{ navigator.clipboard.writeText(code); document.getElementById('cp').textContent='COPIED ✓'; }catch(e){} };
+  try{ history.replaceState(null,'','unlock.html'); localStorage.removeItem('ca64claim'); }catch(e){}
+}
+function manual(msg){
+  st.textContent='Almost there';
+  box.innerHTML='<p class="err">'+msg+'</p><p>Enter the <b>Transaction ID</b> from your PayPal receipt email (17 letters and numbers) and we\'ll find your code.</p>'+
+    '<div class="row"><input id="tx" placeholder="e.g. 4AB12345CD678901E" autocomplete="off"><button id="go">FIND MY CODE</button></div><p id="m"></p>'+
+    '<p><small>Already have a code? Enter it on the mission screen with “I HAVE A CODE”.</small></p><a class="go" href="index.html">MISSION SELECT</a>';
+  document.getElementById('go').onclick=()=>{ const t=document.getElementById('tx').value.replace(/[^A-Za-z0-9]/g,''); if(!t) return;
+    document.getElementById('m').textContent='Looking…'; poll('',t,8); };
+}
+function finish(code){
+  CA64.useCode(code).then(()=>show(code)).catch(e=>{ show(code); });
+}
+function poll(c,t,tries){
+  const q=c?('id='+encodeURIComponent(c)+(t?'&tx='+encodeURIComponent(t):'')):('tx='+encodeURIComponent(t));
+  fetch('/api/claim?'+q,{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    if(j.ok) return finish(j.code);
+    if(tries>0) return setTimeout(()=>poll(c,t,tries-1),2500);
+    manual('We haven\'t received confirmation from PayPal yet.');
+  }).catch(()=>{ if(tries>0) setTimeout(()=>poll(c,t,tries-1),2500); else manual('We couldn\'t reach the server.'); });
+}
+const have=CA64.getCode();
+if(!claim && !tx){ if(have){ show(have); } else manual('We couldn\'t find your payment on this device.'); }
+else poll(claim,tx,30);
 </script></body></html>
