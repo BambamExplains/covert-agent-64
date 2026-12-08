@@ -19,7 +19,7 @@ const box=document.getElementById('box'), st=document.getElementById('st');
 const claim=CA64.claimId(), tx=CA64.txId();
 function show(code){
   st.textContent='Payment received — you\'re unlocked!';
-  box.innerHTML='<a class="go" href="mission2.html">▶ PLAY MISSION 2 NOW</a><p style="margin-top:14px">All 20 missions are unlocked on this device. Nothing to check — just play.</p>'+
+  box.innerHTML='<a class="go" href="mission2.html">▶ PLAY MISSION 2 NOW</a><p style="margin-top:14px">All 20 missions are unlocked on this device. Nothing to check — just play.</p><p><small>Your payment is complete. PayPal has emailed you a receipt.</small></p>'+
     '<p style="margin-top:22px"><small>Want to play on another phone or computer too? Keep this code (works on up to 3 devices):</small></p><div class="code">'+code+'</div><button class="ghost" id="cp">COPY CODE</button>'+
     '<p><a href="index.html" style="color:#c9a64a">Go to mission select</a></p>';
   document.getElementById('cp').onclick=()=>{ try{ navigator.clipboard.writeText(code); document.getElementById('cp').textContent='COPIED ✓'; }catch(e){} };
